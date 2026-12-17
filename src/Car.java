@@ -7,25 +7,37 @@ public abstract class Car implements Movable {
     private double currentSpeed; // car current speed
     private Color color; // car color
     private String modelName; // car model
-    //Task 2
-    //Movable
-    private double x;
-    private double y;
-    private int direction;
+    private int uniqID;
+    private String imagePath;
 
     public Car(int nrDoors, double enginePower,
-               Color color, String modelName) {
-
+               Color color, String modelName, int startPositionX, int startPositionY, int uniqID, String imagePath)
+    {
         this.nrDoors = nrDoors;
         this.enginePower = enginePower;
         this.color = color;
         this.modelName = modelName;
-
+        this.x = startPositionX;
+        this.y = startPositionY;
+        this.uniqID = uniqID;
+        this.imagePath = imagePath;
 
         stopEngine();
     }
 
     //Getters
+
+
+    public String getImagePath()
+    {
+        return imagePath;
+    }
+
+    public int getUniqID()
+    {
+        return uniqID;
+    }
+
     public int getNrDoors() {
         return nrDoors;
     }
@@ -38,18 +50,22 @@ public abstract class Car implements Movable {
         return currentSpeed;
     }
 
+    protected void scaleCurrentSpeed(double factor) {
+        currentSpeed *= factor;
+    }
+
     public Color getColor() {
         return color;
 
     }
 
+    public String getModelName() {
+        return modelName;
+    }
+
     //Setter
     public void setColor(Color color) {
         this.color = color;
-    }
-
-    public String getModelName() {
-        return modelName;
     }
 
     //Engine
@@ -64,7 +80,7 @@ public abstract class Car implements Movable {
     //abstract --> each subclass gives its own speedfactor()
     protected abstract double speedFactor();
 
-    //New speed = CurrentSpeed(0.1) + SpeedFactor(1.25) * Amount(1)
+    //New speed = CurrentSpeed(0.1) + SpeedFactor(1.25) * Amount(10)
     private void incrementSpeed(double amount) {
         double newSpeed = currentSpeed + speedFactor() * amount;
 
@@ -76,15 +92,17 @@ public abstract class Car implements Movable {
         }
     }
 
+
     private void decrementSpeed(double amount) {
         double newSpeed = currentSpeed - speedFactor() * amount;
 
-        if (newSpeed < 0) {
+        if (newSpeed < 0){
             currentSpeed = 0;
         } else {
             currentSpeed = newSpeed;
         }
     }
+
 
     //Public methods
     public void gas(double amount) {
@@ -101,36 +119,34 @@ public abstract class Car implements Movable {
             return; //stops the method, if amount is invalid -> method do nothing
         }
         decrementSpeed(amount);
+
     }
 
+    //Task 2
+    //Movable
+    private double x;
+    private double y;
+    private int direction;
+
     //@Override
-    public void turnRight() {
+    public void turnRight()
+    {
         direction = (direction + 1) % 4;
     }
 
     //@Override
-    public void turnLeft() {
+    public void turnLeft()
+    {
         direction = (direction + 3) % 4;
+
         //Add 3 instead of sub 1 --> never becomes negative
     }
 
-    public void setPosition(double x, double y) {
-        this.x = x;
-        this.y = y;
-    }
-
-    public void setX(double x ) {
-        this.x = x;
-    }
-
-    public void setY(double y) {
-        this.y = y;
-    }
-
     //@Override
-    public void move() {
-
-        if (direction == 0) {
+    public void move()
+    {
+        if (direction == 0)
+        {
             y += getCurrentSpeed(); // same as y = y + getCurrentSpeed()
             //North
         } else if (direction == 1) {
@@ -145,11 +161,13 @@ public abstract class Car implements Movable {
         }
     }
 
-    public double getX() { return x; }
+    //Getters
+    public double getX() {
+        return x;
+    }
 
     public double getY() {
         return y;
     }
 
-}
-
+    }

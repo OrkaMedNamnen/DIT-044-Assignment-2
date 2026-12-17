@@ -1,25 +1,13 @@
-public class CarApplication{
+void main() {
+    // Instance of this class
+    CarController carController = new CarController();
 
-    public static void main(String[] args) {
+    // TODO uncomment, and adapt if necessary
+    carController.cars.add(new Volvo240(0,0, 0, "pics/Volvo240.jpg"));
+    carController.cars.add(new Saab95(100, 0, 1, "pics/Saab95.jpg"));
 
-        // Instance of this class
-        CarController cc = new CarController();
 
-        // TODO uncomment, and adapt if necessary
-        //Create cars
-
-        Volvo240 volvo = new Volvo240();
-        volvo.setPosition(100, 100);
-
-        Saab95 saab = new Saab95();
-        saab.setPosition(100,250);
-
-        cc.cars.add(volvo);
-        cc.cars.add(saab);
-
-        // Start a new view and send a reference to the controller
-        cc.frame = new CarView("CarSim 1.0", cc);
-        //Start timer
-        cc.startTimer();
-    }
+    // Start a new view and send a reference to the controller
+    carController.frame = new CarView("CarSim 1.0", carController);
+    carController.startTimer();
 }
